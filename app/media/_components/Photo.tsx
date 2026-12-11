@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface PhotoProps {
   src: string;
@@ -8,7 +9,14 @@ interface PhotoProps {
 const Photo = ({ src, alt = "", key = "" }: PhotoProps) => {
   return (
     <div>
-      <img src={src} alt={alt} className="h-[50vh] object-cover"></img>
+      <Image
+        src={src}
+        alt={alt}
+        width={0}
+        height={0}
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className="h-[50vh] w-auto object-cover"
+      />
     </div>
   );
 };
