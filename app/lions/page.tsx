@@ -1,14 +1,14 @@
 "use client";
 import React from "react";
-import { HEADSHOTS, HEADSHOTS_LED, LION_PORTRAITS } from "@/constants";
+import { LED_LION_PORTRAITS, LION_PORTRAITS } from "@/constants";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useFadeInRightDelay } from "@/constants/motionVariants";
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 
 const page = () => {
   return (
-    <AnimatePresence>
+    
       <motion.div
         variants={useFadeInRightDelay(0.1)}
         initial="hidden"
@@ -30,7 +30,7 @@ const page = () => {
           </div>
         </section>
       </motion.div>
-    </AnimatePresence>
+
   );
 };
 
@@ -81,7 +81,7 @@ const LEDLions = () => {
       <h2 className="bold-32">LED Lions</h2>
       <div className="lion-cards-container flex flex-col flex-initial justify-center">
         <ul className="flex lg:grid justify-evenly flex-col flex-wrap lg:grid-cols-3 gap-16 my-10">
-          {HEADSHOTS_LED.map((lion) => (
+          {LED_LION_PORTRAITS.map((lion) => (
             <LionPic key={lion.name} lion={lion} />
           ))}
         </ul>

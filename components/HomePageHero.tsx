@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import LogoMarquee from "@/components/LogoMarquee";
 import {
   staggerContainer,
@@ -10,11 +10,10 @@ import {
 } from "@/constants/motionVariants";
 
 const HomePageHero = () => {
-  const groupPhotoLink = "/Sep_2026/GrandOpening-GroupPhoto.JPG";
+  const groupPhotoLink = "/sep-2026/grand-opening-group-photo.jpg";
 
   return (
     <section>
-      <AnimatePresence>
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -88,7 +87,6 @@ const HomePageHero = () => {
             <img src={groupPhotoLink} alt="group photo"></img>
           </motion.div>
         </motion.div>
-      </AnimatePresence>
     </section>
   );
 };
