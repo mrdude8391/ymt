@@ -1,34 +1,27 @@
-import React, { useState } from "react";
+type MapLinkProps = {
+  address?: string;
+  // Shown instead of a link when there is no public address,
+  // e.g. "Private Performance" or "Live on TV".
+  note?: string;
+};
 
-interface OpenInMapsButtonProps {
-  address: string;
-}
+// Opens the address in Google Maps in a new tab.
+const MapLink = ({ address, note }: MapLinkProps) => {
+  if (!address) {
+    return <span className="inline-block text-center">🚫 {note}</span>;
+  }
 
-const OpenInMapsButton = (props: OpenInMapsButtonProps) => {
-  const { address } = props;
-
-  const openInMaps = (address: string) => {
-    const encoded = encodeURIComponent(address);
-    window.open(
-      `https://www.google.com/maps/search/?api=1&query=${encoded}`,
-      "_blank",
-    );
-  };
-
-  if (
-    address === "Private Performance" ||
-    address === "Live on TV" ||
-    address === "Private Corporate Dinner"
-  )
-    return <button disabled>🚫 {address}</button>;
+  const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   return (
-    <button
-      className="bg-gold-100 hover:bg-gold-120 rounded p-1"
-      onClick={() => openInMaps(address)}
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block text-center bg-gold-100 hover:bg-gold-120 rounded p-1"
     >
       📍 {address}
-    </button>
+    </a>
   );
 };
 
-export default OpenInMapsButton;
+export default MapLink;

@@ -1,13 +1,10 @@
-import React from "react";
+import type { Video } from "@/content/videos";
 
-interface YTVProps {
-  title: string;
-  src: string;
-}
-
-const YTVideo = ({ title, src }: YTVProps) => {
+// A titled, responsive YouTube player. Renders a <div>, so wrap it in an <li>
+// yourself when it is part of a list.
+const YouTubeEmbed = ({ title, src }: Video) => {
   return (
-    <li  className="mb-14 max-w-[854px]">
+    <div className="mb-14 max-w-[854px]">
       <h3 className="mb-10 text-gold-100">{title}</h3>
       <div className="w-full max-w-[854px] max-h-[480px] mx-auto aspect-video">
         <iframe
@@ -19,8 +16,8 @@ const YTVideo = ({ title, src }: YTVProps) => {
           className="w-full h-full"
         />
       </div>
-    </li>
+    </div>
   );
 };
 
-export default YTVideo;
+export default YouTubeEmbed;

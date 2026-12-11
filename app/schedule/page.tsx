@@ -1,18 +1,22 @@
-"use client";
-import { useFadeInRightDelay } from "@/constants/motionVariants";
-import { AnimatePresence, motion } from "framer-motion";
-import React from "react";
-import { ScheduleDay, SCHEDULE_2026 } from "@/constants/schedule";
-import OpenInMapsButton from "@/components/OpenInMapsButton";
+import type { Metadata } from "next";
+import FadeIn from "@/components/FadeIn";
+import {
+  SCHEDULE_2026,
+  type Performance,
+  type ScheduleDay,
+} from "@/content/schedule-2026";
+import MapLink from "@/components/MapLink";
 
-const page = () => {
+export const metadata: Metadata = {
+  title: "Schedule",
+  description:
+    "YMT Lion Dance's 2026 Lunar New Year performance schedule.",
+};
+
+const SchedulePage = () => {
   return (
-    <AnimatePresence>
-      <motion.div
-        variants={useFadeInRightDelay(0.1)}
-        initial="hidden"
-        animate="show"
-        className="max-container padding-container flex flex-col gap-16 my-10"
+    
+      <FadeIn className="max-container padding-container flex flex-col gap-16 my-10"
       >
         <h1 className="bold-32 text-gold-100">Schedule</h1>
         <section className="flexCenter flex-col gap-10 mb-10">
@@ -48,8 +52,12 @@ const page = () => {
                       <hr className="flex-grow m-3.5  bg-white"></hr>
                     </div>
                     <ul className="events-list">
-                      {day.events.map((event) => (
-                        <Event  event={event} />
+                      {day.performances.map((performance, idx) => (
+                        <PerformanceRow
+                          key={`${performance.time}-${idx}`}
+                          date={day.date}
+                          performance={performance}
+                        />
                       ))}
                     </ul>
                   </li>
@@ -58,46 +66,40 @@ const page = () => {
             </div>
           </div>
         </section>
-      </motion.div>
-    </AnimatePresence>
+      </FadeIn>
+
   );
 };
 
-export default page;
+export default SchedulePage;
 
-interface EventProps {
+const PerformanceRow = ({
+  date,
+  performance,
+}: {
   date: Date;
-  time: string;
-  location: string;
-  address: string;
-}
-
-const Event = (props: { event: EventProps }) => {
-  const { event } = props;
-  const date = new Date(event.date);
-
+  performance: Performance;
+}) => {
   return (
     <>
       {/* Desktop Screens > lg size */}
-      <li key={event.time} className="hidden lg:grid grid-cols-2 lg:grid-cols-5 event-container border-t border-t-white/10 pt-2 pb-4 font-[spartan] ">
-        <p className="text-2xl col-span-2">{event.location}</p>
+      <li className="hidden lg:grid grid-cols-2 lg:grid-cols-5 event-container border-t border-t-white/10 pt-2 pb-4 font-[spartan] ">
+        <p className="text-2xl col-span-2">{performance.location}</p>
         <p className="text-lg font-light">
           {date.toLocaleDateString("en-US", {
             month: "short",
             day: "numeric",
           })}
         </p>
-        <p className="text-lg font-light">{event.time}</p>
-        <OpenInMapsButton address={event.address}></OpenInMapsButton>
-        {/* <p className="text-lg">{event.address}</p> */}
+        <p className="text-lg font-light">{performance.time}</p>
+        <MapLink address={performance.address} note={performance.note} />
       </li>
 
       {/* Mobile Screens < lg size */}
-      <li key={event.time} className="grid grid-cols-3 lg:hidden event-container border-t border-t-gray-90 pt-2 pb-4 font-[spartan] ">
+      <li className="grid grid-cols-3 lg:hidden event-container border-t border-t-gray-90 pt-2 pb-4 font-[spartan] ">
         <div className="col-span-2">
-          <h4 className="font-semibold">{event.location}</h4>
-          <OpenInMapsButton address={event.address}></OpenInMapsButton>
-          {/* <p className="text-lg">{event.address}</p> */}
+          <h4 className="font-semibold">{performance.location}</h4>
+          <MapLink address={performance.address} note={performance.note} />
         </div>
         <div>
           <p className="text-md text-end">
@@ -106,7 +108,7 @@ const Event = (props: { event: EventProps }) => {
               day: "numeric",
             })}
           </p>
-          <p className="text-md text-end">{event.time}</p>
+          <p className="text-md text-end">{performance.time}</p>
         </div>
       </li>
     </>

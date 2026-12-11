@@ -1,17 +1,18 @@
-"use client";
+import type { Metadata } from "next";
+import FadeIn from "@/components/FadeIn";
 import React from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { useFadeInRightDelay } from "@/constants/motionVariants";
 
-const page = () => {
+export const metadata: Metadata = {
+  title: "Booking Request Sent",
+  description:
+    "Your booking request has been sent. A YMT Lion Dance member will follow up within 48 hours.",
+};
+
+const BookingConfirmationPage = () => {
   return (
-    <AnimatePresence>
-      <motion.div
-        variants={useFadeInRightDelay(0.1)}
-        initial="hidden"
-        animate="show"
-        className="max-container padding-container flex flex-col my-12"
+    
+      <FadeIn className="max-container padding-container flex flex-col my-12"
       >
         <h1 className="bold-32 text-gold-100">Booking Request Sent</h1>
         <section className="flex flex-col gap-5 my-12 max-w-2xl">
@@ -35,9 +36,9 @@ const page = () => {
             </Link>
           </div>
         </section>
-      </motion.div>
-    </AnimatePresence>
+      </FadeIn>
+
   );
 };
 
-export default page;
+export default BookingConfirmationPage;

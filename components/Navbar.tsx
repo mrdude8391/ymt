@@ -1,10 +1,10 @@
 "use client";
-import { NAV_LINKS } from "@/constants";
+import { NAV_LINKS } from "@/content/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { useState } from "react";
-import { BurgerMenu } from "./BurgerMenu";
+import MobileMenu from "@/components/MobileMenu";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -35,7 +35,7 @@ const Navbar = () => {
               </Link>
             ))}
           </ul>
-          <BurgerMenu isOpen={isOpen} setIsOpen={setIsOpen} />
+          <MobileMenu isOpen={isOpen} setIsOpen={setIsOpen} />
         </div>
       </nav>
     </>

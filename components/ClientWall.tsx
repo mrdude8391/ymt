@@ -1,4 +1,4 @@
-import { CLIENT_CATEGORIES, LOGOS } from "@/constants";
+import { CLIENT_CATEGORIES, CLIENTS } from "@/content/clients";
 import ClientLogo from "@/components/ClientLogo";
 
 // All past clients, grouped by the kind of event they booked.
@@ -9,13 +9,13 @@ const ClientWall = () => {
         <h2 className="bold-20 text-gold-100">Who We&apos;ve Performed For</h2>
         <p className="regular-18">
           From corporate celebrations to grand openings and school assemblies,
-          we&apos;ve brought the lion dance to {LOGOS.length}+ organizations
+          we&apos;ve brought the lion dance to {CLIENTS.length}+ organizations
           across the GTA.
         </p>
       </div>
 
       {CLIENT_CATEGORIES.map((category) => {
-        const logos = LOGOS.filter((logo) => logo.category === category);
+        const logos = CLIENTS.filter((logo) => logo.category === category);
         if (logos.length === 0) return null;
         return (
           <div key={category} className="flex flex-col gap-4">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LOGOS } from "@/constants";
+import { CLIENTS } from "@/content/clients";
 import ClientLogo from "@/components/ClientLogo";
 
 // Infinite sideways scroll of every client logo. The list is rendered twice
@@ -14,8 +14,8 @@ const LogoMarquee = () => {
 
       <div className="group relative w-full overflow-hidden marquee-fade">
         <ul className="flex w-max gap-4 animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
-          {[...LOGOS, ...LOGOS].map((logo, idx) => {
-            const isDuplicate = idx >= LOGOS.length;
+          {[...CLIENTS, ...CLIENTS].map((logo, idx) => {
+            const isDuplicate = idx >= CLIENTS.length;
             return (
               <li
                 key={`${logo.image}-${idx}`}

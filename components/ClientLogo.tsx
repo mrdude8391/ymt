@@ -1,8 +1,8 @@
 import Image from "next/image";
-import type { ClientLogo as ClientLogoType } from "@/constants";
+import type { Client } from "@/content/clients";
 
 type Props = {
-  logo: ClientLogoType;
+  logo: Client;
   className?: string;
   // "eager" for logos that move into view by CSS transform (the marquee):
   // native lazy loading only re-checks visibility on scroll/layout, so

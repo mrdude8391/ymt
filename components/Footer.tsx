@@ -1,4 +1,5 @@
-import { MEDIA_ICONS, NAV_LINKS } from "@/constants";
+import { NAV_LINKS } from "@/content/navigation";
+import { SOCIAL_LINKS } from "@/content/socials";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -50,7 +51,7 @@ const Footer = () => {
             <div className="flex flex-col gap-2 regular-16">
               <p className="text-2xl font-bold text-gray-10 mb-1">Follow Us</p>
               <ul className="flex flex-row gap-2 ">
-                {MEDIA_ICONS.map((media) => (
+                {SOCIAL_LINKS.map((media) => (
                   <li key={media.name} className="bg-gray-10 p-[1px] rounded-lg">
                     <Link href={media.link}>
                       <Image

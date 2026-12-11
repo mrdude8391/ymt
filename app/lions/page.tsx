@@ -1,19 +1,17 @@
-"use client";
-import React from "react";
-import { LED_LION_PORTRAITS, LION_PORTRAITS } from "@/constants";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { useFadeInRightDelay } from "@/constants/motionVariants";
-import { StaticImport } from "next/dist/shared/lib/get-img-props";
+import type { Metadata } from "next";
+import FadeIn from "@/components/FadeIn";
+import { LIONS, type Lion } from "@/content/lions";
 
-const page = () => {
+export const metadata: Metadata = {
+  title: "Meet the Lions",
+  description:
+    "Meet YMT's traditional and LED lions.",
+};
+
+const LionsPage = () => {
   return (
-    
-      <motion.div
-        variants={useFadeInRightDelay(0.1)}
-        initial="hidden"
-        animate="show"
-        className="max-container padding-container flex flex-col gap-16 my-10"
+
+      <FadeIn className="max-container padding-container flex flex-col gap-16 my-10"
       >
         <h1 className="bold-32 text-gold-100">
           Meet the Lions
@@ -24,26 +22,25 @@ const page = () => {
 
         <section className="body mb-10">
           <div className="body-inner flex flex-col gap-16 my-10">
-            <MainLions />
+            <LionGroup
+              title="Main Lions"
+              lions={LIONS.filter((lion) => lion.type === "traditional")}
+            />
             <hr className=" shadow " />
-            <LEDLions />
+            <LionGroup
+              title="LED Lions"
+              lions={LIONS.filter((lion) => lion.type === "led")}
+            />
           </div>
         </section>
-      </motion.div>
+      </FadeIn>
 
   );
 };
 
-export default page;
+export default LionsPage;
 
-const LionPic = (props: {
-  lion: {
-    name: string;
-    colors: string;
-    image: string;
-  };
-}) => {
-  const { lion } = props;
+const LionCard = ({ lion }: { lion: Lion }) => {
   return (
     <li className="flex flex-col">
       <img
@@ -60,29 +57,14 @@ const LionPic = (props: {
   );
 };
 
-const MainLions = () => {
+const LionGroup = ({ title, lions }: { title: string; lions: Lion[] }) => {
   return (
-    <div className="main-lions-container flexCenter flex-col">
-      <h2 className="bold-32">Main Lions</h2>
+    <div className="flexCenter flex-col">
+      <h2 className="bold-32">{title}</h2>
       <div className="lion-cards-container flex flex-col flex-initial justify-center">
         <ul className="flex lg:grid justify-evenly flex-col flex-wrap lg:grid-cols-3 gap-16 my-10">
-          {LION_PORTRAITS.map((lion) => (
-            <LionPic key={lion.name} lion={lion} />
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-};
-
-const LEDLions = () => {
-  return (
-    <div className="led-lions-container flexCenter flex-col">
-      <h2 className="bold-32">LED Lions</h2>
-      <div className="lion-cards-container flex flex-col flex-initial justify-center">
-        <ul className="flex lg:grid justify-evenly flex-col flex-wrap lg:grid-cols-3 gap-16 my-10">
-          {LED_LION_PORTRAITS.map((lion) => (
-            <LionPic key={lion.name} lion={lion} />
+          {lions.map((lion) => (
+            <LionCard key={lion.name} lion={lion} />
           ))}
         </ul>
       </div>

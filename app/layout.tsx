@@ -4,7 +4,10 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "YMT Lion Dance",
+  title: {
+    default: "YMT Lion Dance",
+    template: "%s | YMT Lion Dance",
+  },
   description: "Official website of YMT Lion Dance",
 };
 

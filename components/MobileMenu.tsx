@@ -1,15 +1,14 @@
-import { NAV_LINKS } from "@/constants";
+import { NAV_LINKS } from "@/content/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { useState } from "react";
 
-interface BurgerMenuProps {
+interface MobileMenuProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
 }
 
-export const BurgerMenu = ({ isOpen, setIsOpen }: BurgerMenuProps) => {
+const MobileMenu = ({ isOpen, setIsOpen }: MobileMenuProps) => {
   return (
     <div className="lg:hidden">
       {/* menu button */}
@@ -61,3 +60,5 @@ export const BurgerMenu = ({ isOpen, setIsOpen }: BurgerMenuProps) => {
     </div>
   );
 };
+
+export default MobileMenu;
