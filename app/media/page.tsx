@@ -3,7 +3,7 @@ import FadeIn from "@/components/FadeIn";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { VIDEOS } from "@/content/videos";
 import { GALLERY_SEP_2026 } from "@/content/gallery";
-import Photo from "./components/Photo";
+import Photo from "./_components/Photo";
 
 export const metadata: Metadata = {
   title: "Media",

@@ -3,7 +3,7 @@ import React from "react";
 import FadeIn, { FadeInItem } from "@/components/FadeIn";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { DOCUMENTARY } from "@/content/videos";
-import ClientWall from "@/components/ClientWall";
+import ClientWall from "./_components/ClientWall";
 
 export const metadata: Metadata = {
   title: "About",

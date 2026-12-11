@@ -1,7 +1,7 @@
-import Hero from "@/components/Hero";
-import LogoMarquee from "@/components/LogoMarquee";
-import GroupPhoto from "@/components/GroupPhoto";
-import Services from "@/components/Services";
+import Hero from "./_components/home/Hero";
+import LogoMarquee from "./_components/home/LogoMarquee";
+import GroupPhoto from "./_components/home/GroupPhoto";
+import Services from "./_components/home/Services";
 
 export default function HomePage() {
   return (

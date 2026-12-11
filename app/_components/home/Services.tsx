@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import ServiceCard from "@/components/ServiceCard";
+import ServiceCard from "./ServiceCard";
 import { SERVICES } from "@/content/services";
 import { delayedFadeInUp } from "@/lib/motion";
 

@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import Achievements from "@/components/Achievements";
+import Achievements from "./Achievements";
 import { staggerContainer, fadeInUp } from "@/lib/motion";
 
 // Top of the home page: logo, introduction, competition results and the

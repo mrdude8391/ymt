@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FadeIn from "@/components/FadeIn";
-import BookingForm from "@/components/BookingForm";
+import BookingForm from "./_components/BookingForm";
 import React from "react";
 
 export const metadata: Metadata = {
